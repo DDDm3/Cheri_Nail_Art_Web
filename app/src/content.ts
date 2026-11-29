@@ -121,11 +121,12 @@ export const text = {
   hoursTitle: "Opening hours",
 };
 
-// TODO: ảnh tạm cho slideshow, thay bằng ảnh thật của tiệm khi có.
+// Ảnh thật của tiệm (bản gốc trong app/design-source/images/photos, đã chỉnh màu
+// cho hợp tông kem/cherry và cắt khung 16:9 cho slideshow).
 export const slides = [
-  { image: "/images/salon-hero.webp", position: "center 48%" },
-  { image: "/images/nail-artist.webp", position: "center 45%" },
-  { image: "/images/nail-art.webp", position: "center 55%" },
+  { image: "/images/hero-nails.webp", position: "center 50%" },
+  { image: "/images/hero-station.webp", position: "center 55%" },
+  { image: "/images/hero-color-wall.webp", position: "center 40%" },
 ];
 
 export type TeamMember = {
@@ -175,6 +176,8 @@ export type Service = {
   category: ServiceCategory;
   /** Hiển thị trên trang chủ (tối đa 4 dịch vụ). */
   featured?: boolean;
+  /** Ảnh riêng cho thẻ trên trang chủ; mặc định dùng ảnh của nhóm dịch vụ. */
+  image?: string;
   badge?: string;
 };
 
@@ -185,12 +188,12 @@ export const categoryLabels: Record<ServiceCategory, string> = {
   extras: "Extras",
 };
 
-// TODO: thay bằng ảnh thật của từng nhóm dịch vụ khi có.
+/** Ảnh đại diện cho từng nhóm dịch vụ (trang /services và thẻ dịch vụ trên trang chủ). */
 export const categoryImages: Record<ServiceCategory, string> = {
-  manicure: "/images/nail-art.webp",
-  extensions: "/images/nail-artist.webp",
-  pedicure: "/images/pedicure.webp",
-  extras: "/images/salon-hero.webp",
+  manicure: "/images/work-dotted-french.webp",
+  extensions: "/images/work-ocean-tortoise.webp",
+  pedicure: "/images/work-jade-pedicure.webp",
+  extras: "/images/studio-color-wall.webp",
 };
 
 export const services: Service[] = [
@@ -217,6 +220,7 @@ export const services: Service[] = [
     duration: "55+ min",
     category: "extensions",
     featured: true,
+    image: "/images/work-lilac-croc.webp",
     description:
       "A durable hard gel on the natural nail that prevents chipping and breakage, for short, strong, natural-looking nails.",
   },
@@ -347,15 +351,17 @@ export const reviews: { name: string; body: string; source: ReviewSource; artist
   { name: "Kathy F.", source: "GlossGenius", artist: "Hailey Duong", body: "Hailey did my pedicure, great job." },
 ];
 
-// TODO: ảnh và tên dưới đây là ảnh tạm. Thay bằng ảnh nail art thật của tiệm
-// (đặt file WebP vào public/images rồi sửa đường dẫn tại đây).
-export const gallery: { image: string; title: string }[] = [
-  { image: "/images/nail-art.webp", title: "Chocolate French" },
-  { image: "/images/nail-artist.webp", title: "Studio Moment" },
-  { image: "/images/pedicure.webp", title: "Golden Detox Ritual" },
-  { image: "/images/nail-art.webp", title: "Ivory & Gold" },
-  { image: "/images/salon-hero.webp", title: "The Studio" },
-  { image: "/images/nail-art.webp", title: "Minimal Nude" },
+/**
+ * Bộ sưu tập: ảnh thật của tiệm. `position` là điểm lấy nét khi ảnh bị cắt vừa ô
+ * (CSS object-position). Ô 1 là ô ngang lớn; ô 6 chỉ hiện trên mobile.
+ */
+export const gallery: { image: string; title: string; position?: string }[] = [
+  { image: "/images/work-ocean-tortoise.webp", title: "Ocean & Tortoise", position: "center 45%" },
+  { image: "/images/work-dotted-french.webp", title: "Dotted French", position: "center 62%" },
+  { image: "/images/work-lilac-croc.webp", title: "Lilac Croc", position: "center 72%" },
+  { image: "/images/work-jade-pedicure.webp", title: "Jade Pedicure", position: "center 72%" },
+  { image: "/images/studio-color-wall.webp", title: "Our Color Wall", position: "center 30%" },
+  { image: "/images/studio-station.webp", title: "Manicure Station", position: "center 70%" },
 ];
 
 /** Thông tin thực tế cho khách trước khi đặt lịch. */
@@ -364,18 +370,18 @@ export const infoCards: { label: string; title: string; body: string; image: str
     label: "Appointments",
     title: "Cancellation policy",
     body: "A 50% fee applies to no-shows and to cancellations made within 12 hours of your appointment. Thank you for respecting our technicians’ time.",
-    image: "/images/salon-hero.webp",
+    image: "/images/studio-station.webp",
   },
   {
     label: "Nail art",
     title: "Add a design to any set",
     body: "Small designs such as lines or flowers are $5 for 2 fingers or $20 for all 10. Bring your inspiration photo and we’ll make it yours.",
-    image: "/images/nail-art.webp",
+    image: "/images/work-lilac-croc.webp",
   },
   {
     label: "Payment",
     title: "Buy now, pay later",
     body: "Buy Now, Pay Later is available in person at the studio, so you can spread the cost of your visit.",
-    image: "/images/pedicure.webp",
+    image: "/images/studio-color-wall.webp",
   },
 ];

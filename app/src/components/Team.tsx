@@ -9,7 +9,7 @@ export function Team() {
     <section id="about" className="about">
       <div className="team-section">
         <div className="team-image">
-          <img src="/images/nail-artist.webp" alt="Nail technician at work" loading="lazy" decoding="async" />
+          <img src="/images/studio-team.webp" alt="Tracy and Moon in the Cheri Nail Art studio" loading="lazy" decoding="async" />
         </div>
         <div className="team-copy">
           <span>About us</span>

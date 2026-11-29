@@ -16,7 +16,7 @@ export function ServicesSection({ onOpenPage }: { onOpenPage: () => void }) {
         {featured.map((item, index) => (
           <article className="service-card" key={item.title}>
             <div className="service-image">
-              <img src={categoryImages[item.category]} alt="" loading="lazy" decoding="async" />
+              <img src={item.image ?? categoryImages[item.category]} alt="" loading="lazy" decoding="async" />
             </div>
             <div className="service-number">{item.badge ?? pad2(index + 1)}</div>
             <h3>{item.title}</h3>

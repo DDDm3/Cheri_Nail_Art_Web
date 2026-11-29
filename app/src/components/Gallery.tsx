@@ -11,7 +11,7 @@ export function Gallery() {
         {gallery.map((item, index) => (
           // Class gallery-N quyết định vị trí ô trong lưới (xem styles.css).
           <figure className={`gallery-item gallery-${index + 1}`} key={`${item.title}-${index}`}>
-            <img src={item.image} alt={item.title} loading="lazy" decoding="async" />
+            <img src={item.image} alt={item.title} loading="lazy" decoding="async" style={{ objectPosition: item.position }} />
             <figcaption><span>{pad2(index + 1)}</span>{item.title}</figcaption>
           </figure>
         ))}
