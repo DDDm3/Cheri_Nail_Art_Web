@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Heart, Star, X } from "lucide-react";
 import { reviewSummary, reviews, text } from "../content";
+import { useScrollLock } from "../hooks/useScrollLock";
 import { pad2 } from "../utils";
 import { SectionHeading } from "./SectionHeading";
 
@@ -64,6 +65,7 @@ export function Reviews() {
   const [hovered, setHovered] = useState(false);
   const [openReview, setOpenReview] = useState<Review | null>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
+  useScrollLock(openReview !== null);
 
   const step = (delta: number) => setPage((current) => (current + delta + PAGE_COUNT) % PAGE_COUNT);
   const visible = reviews.slice(page * REVIEWS_PER_PAGE, (page + 1) * REVIEWS_PER_PAGE);

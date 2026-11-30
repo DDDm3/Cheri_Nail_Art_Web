@@ -910,8 +910,8 @@ a {
 /* Hộp thoại xem toàn bộ review. */
 .review-dialog {
     width: min(560px, calc(100vw - 32px));
-    max-height: calc(100vh - 24px);
-    max-height: calc(100dvh - 24px);
+    max-height: 90vh;
+    max-height: 90dvh;
     overflow-y: auto;
     overscroll-behavior: contain;
     border: 0;
@@ -959,13 +959,12 @@ a {
 }
 
 /* ===== Hộp thoại "Notice": chính sách huỷ lịch, hiện trước khi mở trang đặt lịch ===== */
-/* Chiều cao theo phần màn hình đang nhìn thấy (dvh): trên iPhone, 100vh lớn hơn
-   vùng hiển thị vì tính cả phần bị thanh địa chỉ / thanh công cụ che. Nội dung cuộn
-   bên trong hộp thoại, không cuộn trang phía sau. */
+/* Cao tối đa 90% màn hình; nội dung cuộn bên trong hộp thoại. Trên điện thoại còn
+   chừa chỗ cho thanh địa chỉ / thanh công cụ nổi của Safari (xem media 760px bên dưới). */
 .notice-dialog {
     width: min(620px, calc(100vw - 24px));
-    max-height: calc(100vh - 24px);
-    max-height: calc(100dvh - 24px);
+    max-height: 90vh;
+    max-height: 90dvh;
     overflow-y: auto;
     overscroll-behavior: contain;
     -webkit-overflow-scrolling: touch;
@@ -1883,9 +1882,7 @@ html:has(dialog[open]) {
 /* ===== Hộp thoại Notice trên điện thoại: gọn lại để vừa màn hình ===== */
 @media(max-width:560px) {
     .notice-dialog {
-        width: calc(100vw - 20px);
-        max-height: calc(100vh - 20px);
-        max-height: calc(100dvh - 20px)
+        width: calc(100vw - 20px)
     }
 
     .notice-body {
@@ -1927,5 +1924,16 @@ html:has(dialog[open]) {
     .notice-actions .book-button {
         flex: 1;
         text-align: center
+    }
+}
+
+/* Điện thoại / máy tính bảng: Safari iOS có thanh địa chỉ và thanh công cụ nổi đè
+   lên trang (kể cả trong 100dvh), nên chừa khoảng 85px ở mỗi mép để nút đóng và
+   nút "I understand" không bị che. */
+@media(max-width:760px) {
+    .notice-dialog,
+    .review-dialog {
+        max-height: calc(100vh - 170px);
+        max-height: min(90dvh, calc(100dvh - 170px))
     }
 }

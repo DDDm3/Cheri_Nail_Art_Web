@@ -10,6 +10,7 @@ import {
 } from "react";
 import { X } from "lucide-react";
 import { bookingPolicy, contact } from "../content";
+import { useScrollLock } from "../hooks/useScrollLock";
 
 type BookingNoticeApi = { requestBooking: (url: string) => void };
 
@@ -31,6 +32,7 @@ export function BookingNoticeProvider({ children }: { children: ReactNode }) {
     setOpen(true);
   }, []);
   const close = useCallback(() => setOpen(false), []);
+  useScrollLock(open);
 
   // Đồng bộ state với thẻ <dialog> (thẻ này có sẵn phím Esc và khoá focus).
   useEffect(() => {
