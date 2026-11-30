@@ -910,6 +910,10 @@ a {
 /* Hộp thoại xem toàn bộ review. */
 .review-dialog {
     width: min(560px, calc(100vw - 32px));
+    max-height: calc(100vh - 24px);
+    max-height: calc(100dvh - 24px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
     border: 0;
     padding: 0;
     background: var(--paper);
@@ -955,9 +959,16 @@ a {
 }
 
 /* ===== Hộp thoại "Notice": chính sách huỷ lịch, hiện trước khi mở trang đặt lịch ===== */
+/* Chiều cao theo phần màn hình đang nhìn thấy (dvh): trên iPhone, 100vh lớn hơn
+   vùng hiển thị vì tính cả phần bị thanh địa chỉ / thanh công cụ che. Nội dung cuộn
+   bên trong hộp thoại, không cuộn trang phía sau. */
 .notice-dialog {
     width: min(620px, calc(100vw - 24px));
-    max-height: calc(100vh - 32px);
+    max-height: calc(100vh - 24px);
+    max-height: calc(100dvh - 24px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
     border: 0;
     padding: 0;
     background: var(--paper);
@@ -971,7 +982,18 @@ a {
 
 .notice-body {
     position: relative;
-    padding: 34px clamp(20px, 4vw, 40px) 0
+    padding: 0 clamp(20px, 4vw, 40px)
+}
+
+.notice-top {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 0 10px;
+    background: var(--paper)
 }
 
 .notice-label {
@@ -985,7 +1007,7 @@ a {
 }
 
 .notice-body h2 {
-    margin: 16px 0 14px;
+    margin: 6px 0 14px;
     font-size: var(--fs-xl);
     font-weight: 400;
     line-height: 1.15
@@ -1029,9 +1051,11 @@ a {
 }
 
 .notice-close {
-    position: absolute;
-    top: 14px;
-    right: 14px;
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    margin-right: -10px;
     border: 0;
     background: transparent;
     color: var(--cherry);
@@ -1848,5 +1872,60 @@ a {
 
     .service-image {
         height: 340px
+    }
+}
+
+/* Khi có hộp thoại đang mở, trang phía sau không cuộn theo (iPhone hay bị). */
+html:has(dialog[open]) {
+    overflow: hidden
+}
+
+/* ===== Hộp thoại Notice trên điện thoại: gọn lại để vừa màn hình ===== */
+@media(max-width:560px) {
+    .notice-dialog {
+        width: calc(100vw - 20px);
+        max-height: calc(100vh - 20px);
+        max-height: calc(100dvh - 20px)
+    }
+
+    .notice-body {
+        padding: 0 18px
+    }
+
+    .notice-top {
+        padding: 12px 0 8px
+    }
+
+    .notice-body h2 {
+        margin: 4px 0 10px;
+        font-size: var(--fs-lg)
+    }
+
+    .notice-body p {
+        margin-bottom: 8px;
+        line-height: 1.55
+    }
+
+    .notice-body ul {
+        margin: 10px 0;
+        padding: 10px 12px
+    }
+
+    .notice-body li {
+        gap: 8px
+    }
+
+    .notice-body li + li {
+        margin-top: 8px
+    }
+
+    .notice-actions {
+        margin-top: 12px;
+        padding: 12px 0 14px
+    }
+
+    .notice-actions .book-button {
+        flex: 1;
+        text-align: center
     }
 }

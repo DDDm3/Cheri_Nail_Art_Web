@@ -55,10 +55,13 @@ export function BookingNoticeProvider({ children }: { children: ReactNode }) {
         }}
       >
         <div className="notice-body">
-          <button className="notice-close" onClick={close} aria-label="Close notice">
-            <X size={20} />
-          </button>
-          <span id="notice-title" className="notice-label">Notice</span>
+          {/* Thanh trên dính cố định: nút đóng luôn bấm được kể cả khi nội dung phải cuộn. */}
+          <div className="notice-top">
+            <span id="notice-title" className="notice-label">Notice</span>
+            <button className="notice-close" onClick={close} aria-label="Close notice">
+              <X size={20} />
+            </button>
+          </div>
           <div id="notice-policy">
             <h2>{bookingPolicy.title}</h2>
             <p>{bookingPolicy.greeting}</p>
