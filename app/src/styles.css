@@ -39,7 +39,9 @@
 }
 
 html {
-    scroll-behavior: smooth
+    scroll-behavior: smooth;
+    /* Không để phần tử nào làm trang rộng hơn màn hình (gây dải trắng bên phải trên điện thoại). */
+    overflow-x: clip
 }
 
 body {
@@ -907,11 +909,17 @@ a {
     }
 }
 
+/* Hộp thoại nhận focus khi vừa mở (thay cho nút ✕), không cần viền focus quanh cả khung. */
+.notice-dialog:focus,
+.review-dialog:focus {
+    outline: none
+}
+
 /* Hộp thoại xem toàn bộ review. */
 .review-dialog {
     width: min(560px, calc(100vw - 32px));
-    max-height: 90vh;
-    max-height: 90dvh;
+    max-height: 95vh;
+    max-height: 95dvh;
     overflow-y: auto;
     overscroll-behavior: contain;
     border: 0;
@@ -959,12 +967,12 @@ a {
 }
 
 /* ===== Hộp thoại "Notice": chính sách huỷ lịch, hiện trước khi mở trang đặt lịch ===== */
-/* Cao tối đa 90% màn hình; nội dung cuộn bên trong hộp thoại. Trên điện thoại còn
-   chừa chỗ cho thanh địa chỉ / thanh công cụ nổi của Safari (xem media 760px bên dưới). */
+/* Cao tối đa 95% phần màn hình đang nhìn thấy (dvh, không tính thanh Safari);
+   nội dung cuộn bên trong hộp thoại. */
 .notice-dialog {
     width: min(620px, calc(100vw - 24px));
-    max-height: 90vh;
-    max-height: 90dvh;
+    max-height: 95vh;
+    max-height: 95dvh;
     overflow-y: auto;
     overscroll-behavior: contain;
     -webkit-overflow-scrolling: touch;
@@ -1857,6 +1865,13 @@ a {
     }
 }
 
+/* ===== Responsive: điện thoại lớn (≤ 520px): logo chỉ giữ chữ "Cheri" để header vừa một hàng ===== */
+@media(max-width:520px) {
+    .header .brand i {
+        display: none
+    }
+}
+
 /* ===== Responsive: màn hình rất nhỏ (≤ 420px) ===== */
 @media(max-width:420px) {
 
@@ -1927,13 +1942,3 @@ html:has(dialog[open]) {
     }
 }
 
-/* Điện thoại / máy tính bảng: Safari iOS có thanh địa chỉ và thanh công cụ nổi đè
-   lên trang (kể cả trong 100dvh), nên chừa khoảng 85px ở mỗi mép để nút đóng và
-   nút "I understand" không bị che. */
-@media(max-width:760px) {
-    .notice-dialog,
-    .review-dialog {
-        max-height: calc(100vh - 170px);
-        max-height: min(90dvh, calc(100dvh - 170px))
-    }
-}

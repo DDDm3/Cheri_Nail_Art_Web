@@ -84,7 +84,10 @@ export function Reviews() {
   useEffect(() => {
     const dialog = dialogRef.current;
     if (!dialog) return;
-    if (openReview && !dialog.open) dialog.showModal();
+    if (openReview && !dialog.open) {
+      dialog.showModal();
+      dialog.focus(); // tránh viền focus vuông quanh nút ✕ khi vừa mở
+    }
     if (!openReview && dialog.open) dialog.close();
   }, [openReview]);
 
@@ -129,6 +132,7 @@ export function Reviews() {
       <dialog
         ref={dialogRef}
         className="review-dialog"
+        tabIndex={-1}
         aria-labelledby="review-dialog-name"
         onClose={() => setOpenReview(null)}
         onClick={(event) => {

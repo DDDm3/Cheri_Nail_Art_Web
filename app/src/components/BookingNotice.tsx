@@ -38,7 +38,12 @@ export function BookingNoticeProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     const dialog = dialogRef.current;
     if (!dialog) return;
-    if (open && !dialog.open) dialog.showModal();
+    if (open && !dialog.open) {
+      dialog.showModal();
+      // showModal tự focus vào nút đầu tiên (nút ✕) và hiện viền focus vuông quanh nó.
+      // Focus vào chính hộp thoại thay thế; bấm Tab vẫn tới các nút như bình thường.
+      dialog.focus();
+    }
     if (!open && dialog.open) dialog.close();
   }, [open]);
 
@@ -48,6 +53,7 @@ export function BookingNoticeProvider({ children }: { children: ReactNode }) {
       <dialog
         ref={dialogRef}
         className="notice-dialog"
+        tabIndex={-1}
         aria-labelledby="notice-title"
         aria-describedby="notice-policy"
         onClose={close}
@@ -90,7 +96,6 @@ export function BookingNoticeProvider({ children }: { children: ReactNode }) {
               target="_blank"
               rel="noopener noreferrer"
               onClick={close}
-              autoFocus
             >
               I understand
             </a>
